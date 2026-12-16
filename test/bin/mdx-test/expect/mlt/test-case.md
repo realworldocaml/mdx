@@ -35,7 +35,7 @@ Error: This expression has type string but an expression was expected of type
 # let x = 3;;
 val x : int = 3
 # x + "foo";;
-Line 1, characters 5-10:
+Line 1, characters 4-9:
 Error: This expression has type string but an expression was expected of type
          int
 ```
@@ -45,7 +45,7 @@ Error: This expression has type string but an expression was expected of type
 # let x = 3;;
 val x : int = 3
 # x + "foo";;
-Line 1, characters 5-10:
+Line 1, characters 4-9:
 Error: This constant has type string but an expression was expected of type
          int
 ```

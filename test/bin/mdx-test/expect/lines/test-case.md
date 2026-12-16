@@ -61,7 +61,7 @@ Error: This expression has type string but an expression was expected of type
   | 0 -> 1
   | n ->
   n + "foo";;
-Line 4, characters 7-12:
+Line 4, characters 6-11:
 Error: This expression has type string but an expression was expected of type
          int
 ```
@@ -71,7 +71,7 @@ Error: This expression has type string but an expression was expected of type
   | 0 -> 1
   | n ->
   n + "foo";;
-Line 4, characters 7-12:
+Line 4, characters 6-11:
 Error: This constant has type string but an expression was expected of type
          int
 ```

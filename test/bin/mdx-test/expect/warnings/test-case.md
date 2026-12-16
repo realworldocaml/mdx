@@ -24,7 +24,7 @@ Either bind these labels explicitly or add '; _' to the pattern.
 let x { x } = x
 ```
 ```mdx-error
-Line 2, characters 9-14:
+Line 2, characters 8-13:
 Warning 9 [missing-record-field-pattern]: the following labels are not bound in this record pattern:
 y
 Either bind these labels explicitly or add '; _' to the pattern.
@@ -35,7 +35,7 @@ Either bind these labels explicitly or add '; _' to the pattern.
 let x { x } = x
 ```
 ```mdx-error
-Line 2, characters 9-14:
+Line 2, characters 8-13:
 Warning 9 [missing-record-field-pattern]: the following labels are not bound
   in this record pattern: y.
   Either bind these labels explicitly or add ; _ to the pattern.
