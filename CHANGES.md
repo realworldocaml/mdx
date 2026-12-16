@@ -1,3 +1,11 @@
+### unreleased
+
+#### Fixed
+
+- Use the compiler's `#show` directives: `#show` no longer aborts on a class
+  with OCaml >= 4.13, and prints what the toplevel prints (#495, #496,
+  @cuihtlauac).
+
 ### 2.7.0
 
 #### Added
