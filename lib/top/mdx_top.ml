@@ -449,6 +449,10 @@ let eval t cmd =
           let phrases = cut_into_sentences cmd in
           List.map
             (fun phrase ->
+              (* As the toplevel does before each phrase: since OCaml 5.1,
+                 a message leaves a state that puts a blank line before
+                 every later result. *)
+              Location.reset ();
               match Phrase.parse phrase with
               | Some t -> exec_code ~capture t
               | None -> [])

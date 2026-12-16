@@ -1,3 +1,10 @@
+### unreleased
+
+#### Fixed
+
+- Do not put a blank line before every result after a warning or error with
+  OCaml >= 5.1 (#429, #497, @cuihtlauac).
+
 ### 2.7.0
 
 #### Added
