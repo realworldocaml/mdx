@@ -456,194 +456,15 @@ let eval t cmd =
           |> List.concat
           |> fun x -> if !errors then Error x else Ok x))
 
-let add_directive ~name ~doc kind =
-  let directive =
-    match kind with
-    | `Bool f -> Toploop.Directive_bool f
-    | `Show_prim to_sig ->
-        let show_prim to_sig lid =
-          let env = !Toploop.toplevel_env in
-          let loc = Location.none in
-          try
-            let s =
-              match lid with
-              | Longident.Lident s -> s
-              | Longident.Ldot (_, s) ->
-#if OCAML_VERSION < (5, 4, 0)
-                s
-#else
-                s.txt
-#endif
-              | Longident.Lapply _ ->
-#ifdef OXCAML
-                  Format.printf "Invalid path %a@."
-                    (Format_doc.compat Printtyp.longident) lid;
-#else
-                  Format.printf "Invalid path %a@." Printtyp.longident lid;
-#endif
-                  raise Exit
-            in
-            let id = Ident.create_persistent s in
-            let sg = to_sig env loc id lid in
-            Printtyp.wrap_printing_env ~error:false env (fun () ->
-#ifdef OXCAML
-                Format.printf "@[%a@]@."
-                  (Format_doc.compat Printtyp.signature) sg)
-#else
-                Format.printf "@[%a@]@." Printtyp.signature sg)
-#endif
-          with
-          | Not_found -> Format.printf "@[Unknown element.@]@."
-          | Exit -> ()
-        in
-        Toploop.Directive_ident (show_prim to_sig)
-  in
-  Toploop.add_directive name directive { section = "Environment queries"; doc }
-
-let all_show_funs = ref []
-
-let reg_show_prim name to_sig doc =
-  all_show_funs := to_sig :: !all_show_funs;
-  add_directive ~name ~doc (`Show_prim to_sig)
-
-let sig_value id desc = Types.Sig_value (id, desc, Exported)
-let sig_type id desc = Types.Sig_type (id, desc, Trec_not, Exported)
-let sig_typext id ext = Types.Sig_typext (id, ext, Text_exception, Exported)
-let sig_module id md = Types.Sig_module (id, Mp_present, md, Trec_not, Exported)
-let sig_modtype id desc = Types.Sig_modtype (id, desc, Exported)
-let sig_class id desc = Types.Sig_class (id, desc, Trec_not, Exported)
-let sig_class_type id desc = Types.Sig_class_type (id, desc, Trec_not, Exported)
-
-let show_val () =
-  reg_show_prim "show_val"
-    (fun env loc id lid ->
-      let _path, desc = Compat_top.find_value env loc lid in
-      [ sig_value id desc ])
-    "Print the signature of the corresponding value."
-
-let show_type () =
-  reg_show_prim "show_type"
-    (fun env loc id lid ->
-      let _path, desc = Compat_top.find_type env loc lid in
-      [ sig_type id desc ])
-    "Print the signature of the corresponding type constructor."
-
-let show_exception () =
-  reg_show_prim "show_exception"
-    (fun env loc id lid ->
-      let desc = Compat_top.find_constructor env loc lid in
-      if
-        not
-          (Compat_top.ctype_is_equal env true [ desc.cstr_res ]
-             [ Predef.type_exn ])
-      then raise Not_found;
-      let ret_type =
-        if desc.cstr_generalized then Some Predef.type_exn else None
-      in
-      let ext =
-        extension_constructor ~ext_type_path:Predef.path_exn ~ext_type_params:[]
-          ~ext_args:desc.cstr_args ~ext_ret_type:ret_type
-          ~ext_private:Asttypes.Public ~ext_loc:desc.cstr_loc
-          ~ext_attributes:desc.cstr_attributes
-      in
-      [ sig_typext id ext ])
-    "Print the signature of the corresponding exception."
-
-let mty_path =
-  let open Types in
-  function
-  | Mty_alias path -> Some path
-#ifdef OXCAML
-  | Mty_ident _ | Mty_signature _ | Mty_functor _ | Mty_strengthen _ -> None
-#else
-  | Mty_ident _ | Mty_signature _ | Mty_functor _ -> None
-#endif
-
-let map_sig_attributes ~f =
-  let open Types in
-  List.map (function
-    | Sig_module (id, mp, md, rs, visibility) ->
-        Sig_module
-          ( id,
-            mp,
-            { md with md_attributes = f md.md_attributes },
-            rs,
-            visibility )
-    | item -> item)
-
-let attribute ~name ~payload =
-  {
-    Parsetree.attr_name = name;
-    attr_payload = payload;
-    attr_loc = Location.none;
-  }
-
-let show_module () =
-  let open Types in
-  let trim_signature = function
-    | Mty_signature sg ->
-        Mty_signature
-          (map_sig_attributes sg ~f:(fun attrs ->
-               attribute ~name:(Location.mknoloc "...")
-                 ~payload:(Parsetree.PStr [])
-               :: attrs))
-    | mty -> mty
-  in
-  reg_show_prim "show_module"
-    (fun env loc id lid ->
-      let rec accum_aliases path acc =
-        let md = Env.find_module path env in
-        let acc =
-          sig_module id { md with md_type = trim_signature md.md_type } :: acc
-        in
-        match mty_path md.md_type with
-        | Some path -> accum_aliases path acc
-        | None -> List.rev acc
-      in
-      let path, _ = Compat_top.find_module env loc lid in
-      accum_aliases path [])
-    "Print the signature of the corresponding module."
-
-let show_module_type () =
-  reg_show_prim "show_module_type"
-    (fun env loc id lid ->
-      let _path, desc = Compat_top.find_modtype env loc lid in
-      [ sig_modtype id desc ])
-    "Print the signature of the corresponding module type."
-
-let show_class () =
-  reg_show_prim "show_class"
-    (fun env loc id lid ->
-      let _path, desc = Compat_top.find_class env loc lid in
-      [ sig_class id desc ])
-    "Print the signature of the corresponding class."
-
-let show_class_type () =
-  reg_show_prim "show_class_type"
-    (fun env loc id lid ->
-      let _path, desc = Compat_top.find_class_type env loc lid in
-      [ sig_class_type id desc ])
-    "Print the signature of the corresponding class type."
-
-let show () =
-  let to_sig env loc id lid =
-    let sg =
-      List.fold_left
-        (fun sg f -> try f env loc id lid @ sg with _ -> sg)
-        [] !all_show_funs
-    in
-    if sg = [] then raise Not_found else sg
-  in
-  add_directive ~name:"show"
-    ~doc:"Print the signatures of components from any of the categories below."
-    (`Show_prim to_sig)
+let add_directive ~name ~doc f =
+  Toploop.add_directive name (Toploop.Directive_bool f)
+    { section = "Environment queries"; doc }
 
 let verbose t =
-  add_directive ~name:"verbose" ~doc:"Be verbose"
-    (`Bool (fun x -> t.verbose <- x))
+  add_directive ~name:"verbose" ~doc:"Be verbose" (fun x -> t.verbose <- x)
 
 let silent t =
-  add_directive ~name:"silent" ~doc:"Be silent" (`Bool (fun x -> t.silent <- x))
+  add_directive ~name:"silent" ~doc:"Be silent" (fun x -> t.silent <- x)
 
 let protect f arg =
   try
@@ -711,14 +532,6 @@ let init ~verbose:v ~silent:s ~verbose_findlib ~directives ~packages ~predicates
        (fun s -> protect Topfind.load_deeply (in_words s)))
     { Toploop.section = "Loading code"; doc = "Load an ocamlfind package" };
   let t = { verbose = v; silent = s; verbose_findlib; skip } in
-  show ();
-  show_val ();
-  show_type ();
-  show_module ();
-  show_module_type ();
-  show_exception ();
-  show_class ();
-  show_class_type ();
   verbose t;
   silent t;
   t

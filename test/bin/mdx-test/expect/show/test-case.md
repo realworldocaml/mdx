@@ -4,13 +4,13 @@
 # type colour = Red | Green;;
 type colour = Red | Green
 # #show colour;;
-type nonrec colour = Red | Green
+type colour = Red | Green
 # #show_type colour;;
-type nonrec colour = Red | Green
+type colour = Red | Green
 # type 'a tree = Leaf | Node of 'a tree * 'a * 'a tree;;
 type 'a tree = Leaf | Node of 'a tree * 'a * 'a tree
 # #show tree;;
-type nonrec 'a tree = Leaf | Node of 'a tree * 'a * 'a tree
+type 'a tree = Leaf | Node of 'a tree * 'a * 'a tree
 # module M = struct let x = 1 end;;
 module M : sig val x : int end
 # module N = M;;
@@ -30,9 +30,17 @@ module type S = sig val y : bool end
 module type S = sig val y : bool end
 ```
 
+```ocaml version>=4.14
+# class c = object method m = 1 end;;
+class c : object method m : int end
+# #show c;;
+type c = < m : int >
+class c : object method m : int end
+class type c = object method m : int end
+```
+
 ```ocaml version>=4.14.1
 # #show Unit;;
-module Unit = Unit
 module Unit :
   sig
     type t = unit = ()

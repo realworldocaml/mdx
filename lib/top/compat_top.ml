@@ -12,63 +12,6 @@ let lookup_value v env =
   Env.lookup_value v env
 #endif
 
-let find_value env loc id =
-#ifdef OXCAML
-  Env.lookup_value ~loc id env |> fun (p, w, _) -> (p, w)
-#elif OCAML_VERSION >= (4, 10, 0)
-  Env.lookup_value ~loc id env
-#else
-  Typetexp.find_value env loc id
-#endif
-
-let find_type env loc id =
-#if OCAML_VERSION >= (4, 10, 0)
-  Env.lookup_type ~loc id env
-#else
-  Typetexp.find_type env loc id
-#endif
-
-let find_constructor env loc id =
-#ifdef OXCAML
-  Env.lookup_constructor ~loc Env.Positive id env |> fst
-#elif OCAML_VERSION >= (4, 10, 0)
-  Env.lookup_constructor ~loc Env.Positive id env
-#else
-  Typetexp.find_constructor env loc id
-#endif
-
-let find_module env loc id =
-#ifdef OXCAML
-  Env.lookup_module ~loc id env |> fun (p, w, _) -> (p, w)
-#elif OCAML_VERSION >= (4, 10, 0)
-  Env.lookup_module ~loc id env
-#else
-  Typetexp.find_module env loc id
-#endif
-
-let find_modtype env loc id =
-#if OCAML_VERSION >= (4, 10, 0)
-  Env.lookup_modtype ~loc id env
-#else
-  Typetexp.find_modtype env loc id
-#endif
-
-let find_class env loc id =
-#ifdef OXCAML
-  Env.lookup_class ~loc id env |> fun (p, w, _) -> (p, w)
-#elif OCAML_VERSION >= (4, 10, 0)
-  Env.lookup_class ~loc id env
-#else
-  Typetexp.find_class env loc id
-#endif
-
-let find_class_type env loc id =
-#if OCAML_VERSION >= (4, 10, 0)
-  Env.lookup_cltype ~loc id env
-#else
-  Typetexp.find_class_type env loc id
-#endif
-
 let type_structure env str loc =
 #ifdef OXCAML
   let tstr, _, _, _, _, env =
@@ -85,42 +28,6 @@ let type_structure env str loc =
 #endif
   in
   tstr, env
-
-let extension_constructor
-    ~ext_type_path
-    ~ext_type_params
-    ~ext_args
-    ~ext_ret_type
-    ~ext_private
-    ~ext_loc
-    ~ext_attributes
-  =
-  let open Types in
-  let ext_args =
-    Cstr_tuple ext_args
-  in
-  { ext_type_path
-  ; ext_type_params
-  ; ext_args
-  ; ext_ret_type
-  ; ext_private
-  ; ext_loc
-  ; ext_attributes
-#ifdef OXCAML
-  ; ext_shape = Constructor_uniform_value
-  ; ext_constant = true
-  ; ext_uid = (
-    let unit_info =
-      Unit_info.make ~check_modname:false ~source_file:"__NONE__"
-        ~for_pack_prefix:Compilation_unit.Prefix.empty Intf "mdx"
-    in
-    Uid.mk ~current_unit:(Some unit_info))
-#elif OCAML_VERSION >= (5, 3, 0)
-  ; ext_uid = Uid.mk ~current_unit:None
-#elif OCAML_VERSION >= (4, 11, 0)
-  ; ext_uid = Uid.mk ~current_unit:"mdx"
-#endif
-  }
 
 let match_env
     ~value
@@ -183,13 +90,6 @@ let match_env
   | Env_copy_types (summary, _) -> copy_types summary
 #endif
   | Env_persistent (summary, _) -> persistent summary
-
-let ctype_is_equal =
-#if OCAML_VERSION >= (4, 13, 0)
-  Ctype.is_equal
-#else
-  Ctype.equal
-#endif
 
 let ctype_expand_head_and_get_desc env ty =
 #if OCAML_VERSION >= (4, 14, 0)
