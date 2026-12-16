@@ -465,11 +465,11 @@ let run_exn ?(progress = ignore) ~non_deterministic ~silent_eval
               List.iter
                 (fun (phrase : Toplevel.t) ->
                   if Mdx_top.skip_reason c = None then
-                    let result = 
+                    let result =
                       Mdx_top.in_env env (fun () ->
                           eval_test ~block:t ?root c phrase.command)
                     in
-                    match result, Mdx_top.skip_reason c with
+                    match (result, Mdx_top.skip_reason c) with
                     | _, Some reason -> report_skipped phrase.pos reason
                     | Ok _, _ -> ()
                     | Error e, _ ->
