@@ -14,4 +14,4 @@
   (:x skip.ml)
   (:y skip.ml.expected))
  (action
-  (diff? %{y} %{x})))
+  (diff %{y} %{x})))
