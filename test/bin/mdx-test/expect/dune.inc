@@ -564,6 +564,18 @@
  (action (diff tabs/test-case.md.expected tabs.actual)))
 
 (rule
+ (target toplevel-locations.actual)
+ (deps (package mdx) (source_tree toplevel-locations))
+ (action
+  (with-stdout-to %{target}
+   (chdir toplevel-locations
+    (run ocaml-mdx test --output - test-case.md)))))
+
+(rule
+ (alias runtest)
+ (action (diff toplevel-locations/test-case.md toplevel-locations.actual)))
+
+(rule
  (target toploop-getvalue.actual)
  (deps (package mdx) (source_tree toploop-getvalue))
  (action
