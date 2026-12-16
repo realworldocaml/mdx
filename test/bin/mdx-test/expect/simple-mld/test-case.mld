@@ -44,7 +44,7 @@ The next one should fail because [my_list] wasn't defined in env [e1].
 
 {@ocaml env=e1[
   # my_list;;
-  Line 1, characters 1-8:
+  Line 1, characters 0-7:
   Error: Unbound value my_list
 ]}
 
@@ -63,7 +63,7 @@ Indentation test:
   let f = 1 + "2"
 ]delim[
 {err@mdx-error[
-Line 1, characters 15-18:
+Line 1, characters 14-17:
 Error: This expression has type string but an expression was expected of type
          int
 ]err}]}
@@ -72,7 +72,7 @@ Error: This expression has type string but an expression was expected of type
   let f = 1 + "2"
 ]delim[
 {err@mdx-error[
-Line 1, characters 15-18:
+Line 1, characters 14-17:
 Error: This constant has type string but an expression was expected of type
          int
 ]err}]}

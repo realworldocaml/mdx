@@ -55,7 +55,7 @@ val baz : string
   let f = 1 + "2"
 ][
 {err@mdx-error[
-Line 1, characters 15-18:
+Line 1, characters 14-17:
 Error: This expression has type string but an expression was expected of type
          int
 ]err}]}
@@ -66,7 +66,7 @@ Error: This expression has type string but an expression was expected of type
   let f = 1 + "2"
 ][
 {err@mdx-error[
-Line 1, characters 15-18:
+Line 1, characters 14-17:
 Error: This constant has type string but an expression was expected of type
          int
 ]err}]}
@@ -77,7 +77,7 @@ Error: This constant has type string but an expression was expected of type
   let f = 1 + "2"
 ][
 {err@mdx-error[
-Line 1, characters 15-18:
+Line 1, characters 14-17:
 Error: This expression has type string but an expression was expected of type
          int
 ]err}]}

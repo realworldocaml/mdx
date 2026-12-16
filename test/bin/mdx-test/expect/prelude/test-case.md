@@ -22,6 +22,6 @@ Error: Unbound value x
 
 ```ocaml version>=4.08
 # print_endline x;;
-Line 1, characters 15-16:
+Line 1, characters 14-15:
 Error: Unbound value x
 ```

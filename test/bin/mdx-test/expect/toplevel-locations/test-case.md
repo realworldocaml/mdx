@@ -3,18 +3,18 @@ as the OCaml toplevel does.
 
 ```ocaml
 # 1 + "42";;
-Line 1, characters 5-9:
+Line 1, characters 4-8:
 ...
 ```
 
 ```ocaml
 # let x =
   1 + "42";;
-Line 2, characters 7-11:
+Line 2, characters 6-10:
 ...
 ```
 
 ```ocaml
 # assert false;;
-Exception: Assert_failure ("//toplevel//", 1, 1).
+Exception: Assert_failure ("//toplevel//", 1, 0).
 ```

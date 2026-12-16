@@ -20,9 +20,9 @@ module Counter: Irmin.Contents.S with type t = int64 = struct
   let t = Irmin.Type.int64
 ```
 ```mdx-error
-Line 4, characters 3-3:
+Line 4, characters 2-2:
 Error: Syntax error: end expected
-Line 1, characters 56-62:
+Line 1, characters 55-61:
   This struct might be unmatched
 ```
 

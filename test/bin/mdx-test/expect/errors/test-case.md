@@ -67,7 +67,7 @@ Exception: Failure "second".
 ```ocaml version>=4.08,version<5.3
 # let x =
   1 + "42";;
-Line 2, characters 7-11:
+Line 2, characters 6-10:
 Error: This expression has type string but an expression was expected of type
          int
 ```
@@ -75,7 +75,7 @@ Error: This expression has type string but an expression was expected of type
 ```ocaml version>=5.3
 # let x =
   1 + "42";;
-Line 2, characters 7-11:
+Line 2, characters 6-10:
 Error: This constant has type string but an expression was expected of type
          int
 ```
