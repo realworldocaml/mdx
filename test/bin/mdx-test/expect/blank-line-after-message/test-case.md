@@ -10,21 +10,7 @@ end
 let x = F.x
 ```
 
-```ocaml version>=5.1
-# print_endline "foo";;
-foo
-
-- : unit = ()
-# undefined;;
-...
-Error: Unbound value undefined
-# print_endline "after";;
-after
-
-- : unit = ()
-```
-
-```ocaml version<5.1
+```ocaml
 # print_endline "foo";;
 foo
 - : unit = ()
