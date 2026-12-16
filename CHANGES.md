@@ -1,3 +1,10 @@
+### unreleased
+
+#### Fixed
+
+- Report toplevel locations with the columns the OCaml toplevel prints; they
+  were one too high (#492, #498, @cuihtlauac).
+
 ### 2.7.0
 
 #### Added
