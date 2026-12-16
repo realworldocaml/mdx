@@ -23,4 +23,4 @@
   (:x section.out)
   (:y section.out.expected))
  (action
-  (diff? %{y} %{x})))
+  (diff %{y} %{x})))
