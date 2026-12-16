@@ -492,6 +492,18 @@
  (action (diff shell-file-inc/test-case.md.expected shell-file-inc.actual)))
 
 (rule
+ (target show.actual)
+ (deps (package mdx) (source_tree show))
+ (action
+  (with-stdout-to %{target}
+   (chdir show
+    (run ocaml-mdx test --output - test-case.md)))))
+
+(rule
+ (alias runtest)
+ (action (diff show/test-case.md show.actual)))
+
+(rule
  (target simple-mld.actual)
  (deps (package mdx) (source_tree simple-mld))
  (action

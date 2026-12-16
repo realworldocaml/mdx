@@ -2,6 +2,9 @@
 
 #### Fixed
 
+- Use the compiler's `#show` directives: `#show` no longer aborts on a class
+  with OCaml >= 4.13, and prints what the toplevel prints (#495, #496,
+  @cuihtlauac).
 - Do not put a blank line before every result after a warning or error with
   OCaml >= 5.1 (#429, #497, @cuihtlauac).
 
