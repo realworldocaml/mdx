@@ -22,7 +22,7 @@
    "`ocaml-mdx` allows to execute code blocks inside markdown files.\nThere are (currently) two sub-commands, corresponding\nto two modes of operations: pre-processing (`ocaml-mdx pp`)\nand tests (`ocaml-mdx test`).\n\nThe pre-processor mode allows to mix documentation and code,\nand to practice \"literate programming\" using markdown and OCaml.\n\nThe test mode allows to ensure that shell scripts and OCaml fragments\nin the documentation always stays up-to-date.")
  (depends
   (ocaml
-   (>= 4.08.0))
+   (>= 4.11.0))
   ocamlfind
   (fmt (>= 0.8.7))
   (cppo (and :build (>= 1.1.0)))
