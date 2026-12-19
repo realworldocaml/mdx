@@ -2,6 +2,8 @@
 
 #### Fixed
 
+- Require OCaml >= 4.11.0 in `mdx.opam`, matching `Lexing.set_position` and
+  `Lexing.set_filename` used since 2.6.0 (#476, #500, @liyishuai).
 - Use the compiler's `#show` directives: `#show` no longer aborts on a class
   with OCaml >= 4.13, and prints what the toplevel prints (#495, #496,
   @cuihtlauac).
